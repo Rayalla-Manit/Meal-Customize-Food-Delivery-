@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="container">
+                <div class="auth-container">
+                    <h1>Welcome to Swiggy Clone</h1>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div id="error-message" class="error"></div>
+                        <button type="submit" class="btn-primary">Login</button>
+                        <p class="link" onclick="showPage('register-page')">Don't have an account? Register</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="page">
+            <div class="container">
+                <div class="auth-container">
+                    <h1>Create Account</h1>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div id="register-error-message" class="error"></div>
+                        <button type="submit" class="btn-primary">Register</button>
+                        <p class="link" onclick="showPage('login-page')">Already have an account? Login</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cities Page -->
+        <div id="cities-page" class="page">
+            <div class="container">
+                <h1>Select Your City</h1>
+                <div class="city-grid">
+                    <div class="city-card" data-city="mumbai">
+                        <img src="https://images.pexels.com/photos/4134644/pexels-photo-4134644.jpeg" alt="Mumbai">
+                        <h3>Mumbai</h3>
+                    </div>
+                    <div class="city-card" data-city="delhi">
+                        <img src="https://images.pexels.com/photos/1542620/pexels-photo-1542620.jpeg" alt="Delhi">
+                        <h3>Delhi</h3>
+                    </div>
+                    <div class="city-card" data-city="bangalore">
+                        <img src="https://images.pexels.com/photos/4134635/pexels-photo-4134635.jpeg" alt="Bangalore">
+                        <h3>Bangalore</h3>
+                    </div>
+                    <div class="city-card" data-city="chennai">
+                        <img src="https://images.pexels.com/photos/10070972/pexels-photo-10070972.jpeg" alt="Chennai">
+                        <h3>Chennai</h3>
+                    </div>
+                    <div class="city-card" data-city="hyderabad">
+                        <img src="https://images.pexels.com/photos/2404843/pexels-photo-2404843.jpeg" alt="Hyderabad">
+                        <h3>Hyderabad</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Page -->
+        <div id="menu-page" class="page">
+            <div class="container">
+                <div class="header">
+                    <button onclick="goBack()" class="btn-back">← Back</button>
+                    <button onclick="showCart()" class="cart-button">
+                        🛒 <span id="cart-count">0</span>
+                    </button>
+                </div>
+
+                <!-- Diet Filters -->
+                <div class="diet-filters">
+                    <div class="diet-filter active" data-category="all" onclick="filterMenuByDiet('all')">All</div>
+                    <div class="diet-filter" data-category="low-carb" onclick="filterMenuByDiet('low-carb')">Low Carb</div>
+                    <div class="diet-filter" data-category="low-fat" onclick="filterMenuByDiet('low-fat')">Low Fat</div>
+                    <div class="diet-filter" data-category="high-protein" onclick="filterMenuByDiet('high-protein')">High Protein</div>
+                </div>
+
+                <!-- Custom Recipe Section -->
+                <div class="custom-recipe">
+                    <h2>Create Your Own Recipe</h2>
+                    <p>Describe your perfect meal and we'll prepare it for you</p>
+                    <textarea id="custom-recipe-text" placeholder="Describe your recipe here... e.g., Grilled chicken with brown rice, avocado, and a light lemon sauce"></textarea>
+                    <button onclick="addCustomRecipe()" class="btn-primary">Add Custom Recipe to Cart</button>
+                </div>
+
+                <!-- Menu Items Section -->
+                <h2>Menu Items</h2>
+                <div class="menu-grid" id="menu-items"></div>
+
+                <!-- Dietary Options Section -->
+                <div id="dietary-options" class="dietary-options"></div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart-page" class="page">
+            <div class="container">
+                <button onclick="goBack()" class="btn-back">← Back</button>
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    Total: ₹<span id="total">0</span>
+                    <button onclick="checkout()" class="btn-primary">Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="payment-page" class="page">
+            <div class="container">
+                <button onclick="goBack()" class="btn-back">← Back</button>
+                <h2>Select Payment Method</h2>
+                <div id="payment-methods" class="payment-methods"></div>
+                <div class="cart-total">
+                    <button onclick="processPayment()" class="btn-primary">Place Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Confirmation Page -->
+        <div id="confirmation-page" class="page">
+            <div class="container">
+                <div id="order-confirmation" class="order-confirmation"></div>
+            </div>
+        </div>
+
+        <!-- Feedback Modal -->
+        <div id="feedback-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-title">Rate Your Experience</div>
+                <div class="feedback-form">
+                    <div class="rating">
+                        <span class="star" onclick="setRating(1)">★</span>
+                        <span class="star" onclick="setRating(2)">★</span>
+                        <span class="star" onclick="setRating(3)">★</span>
+                        <span class="star" onclick="setRating(4)">★</span>
+                        <span class="star" onclick="setRating(5)">★</span>
+                    </div>
+                    <input type="hidden" id="rating-value" value="">
+                    <textarea id="feedback-comment" class="feedback-comment" placeholder="Tell us about your experience..."></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button onclick="closeModal('feedback-modal')" class="btn-back">Cancel</button>
+                    <button onclick="submitFeedback()" class="btn-primary">Submit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Care Modal -->
+        <div id="customer-care-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-title">Order Not Delivered?</div>
+                <p>Please contact our customer care at: +91 6302694187</p>
+                <p>Our support team will help track your order and resolve any issues.</p>
+                <div class="modal-buttons">
+                    <button onclick="closeModal('customer-care-modal')" class="btn-back">Close</button>
+                    <button onclick="contactCustomerCare()" class="btn-primary">Contact Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
